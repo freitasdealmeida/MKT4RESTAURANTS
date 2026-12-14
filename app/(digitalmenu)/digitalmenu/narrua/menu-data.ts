@@ -5,6 +5,10 @@ export interface MenuItem {
   price: string;
   /** Caminho da foto vertical (4:5) em /public, ex: '/images/narrua/vitela-ao-alho.webp' */
   imageUrl?: string;
+  /** Título grande em arco sobre a foto (ex.: 'Batatas') */
+  posterTitle?: string;
+  /** Linha menor por baixo do título (ex.: 'com queijo e bacon') */
+  posterSubtitle?: string;
 }
 
 export interface MenuCategory {
@@ -25,6 +29,8 @@ export const NARRUA_MENU_CATEGORIES: MenuCategory[] = [
           'Pão, bife em tiras, salada, queijo, cebola frita e molho de alho.',
         price: '10 €',
         imageUrl: '/images/narrua/vitela-ao-alho.webp',
+        posterTitle: 'Vitela',
+        posterSubtitle: 'ao alho',
       },
       {
         id: 'frango-molho-tartaro',
@@ -33,6 +39,8 @@ export const NARRUA_MENU_CATEGORIES: MenuCategory[] = [
           'Pão, tiras de frango, salada, tomate, cebola caramelizada e molho tártaro.',
         price: '9,50 €',
         imageUrl: '/images/narrua/frango-molho-tartaro.webp',
+        posterTitle: 'Frango',
+        posterSubtitle: 'e molho tártaro',
       },
       {
         id: 'cogumelos-ananas-grelhado',
@@ -41,6 +49,8 @@ export const NARRUA_MENU_CATEGORIES: MenuCategory[] = [
           'Pão, cogumelo grelhado, salada, ananás grelhado, cebola frita e molho de alho.',
         price: '9 €',
         imageUrl: '/images/narrua/cogumelos-ananas-grelhado.webp',
+        posterTitle: 'Cogumelos',
+        posterSubtitle: 'e ananás grelhado',
       },
     ],
   },
@@ -54,6 +64,8 @@ export const NARRUA_MENU_CATEGORIES: MenuCategory[] = [
         description: 'Batatas fritas simples.',
         price: '3,50 €',
         imageUrl: '/images/narrua/batatas-simples.webp',
+        posterTitle: 'Batatas',
+        posterSubtitle: 'simples',
       },
       {
         id: 'batatas-queijo-bacon',
@@ -61,6 +73,8 @@ export const NARRUA_MENU_CATEGORIES: MenuCategory[] = [
         description: 'Batatas fritas com queijo e bacon.',
         price: '6,50 €',
         imageUrl: '/images/narrua/batatas-queijo-bacon.webp',
+        posterTitle: 'Batatas',
+        posterSubtitle: 'com queijo e bacon',
       },
     ],
   },

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Space_Grotesk } from 'next/font/google';
+import { Inter, Jost, Space_Grotesk } from 'next/font/google';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -11,6 +11,12 @@ const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
   weight: ['600', '700'],
   variable: '--font-display',
+});
+
+const jost = Jost({
+  subsets: ['latin'],
+  weight: ['800'],
+  variable: '--font-poster',
 });
 
 export const metadata: Metadata = {
@@ -30,7 +36,7 @@ export default function DigitalMenuLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="pt-PT" className={`${inter.variable} ${spaceGrotesk.variable}`}>
+    <html lang="pt-PT" className={`${inter.variable} ${spaceGrotesk.variable} ${jost.variable}`}>
       <body>{children}</body>
     </html>
   );

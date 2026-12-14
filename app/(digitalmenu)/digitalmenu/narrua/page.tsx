@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import './narrua.css';
 import CategoryTabs from './category-tabs';
+import ProductPosterTitle from './product-poster-title';
 import { NARRUA_MENU_CATEGORIES } from './menu-data';
 
 export const metadata: Metadata = {
@@ -68,6 +69,13 @@ export default function NarruaDigitalMenuPage() {
                   >
                     {item.imageUrl && (
                       <div className="product-media">
+                        <h3 className="product-poster-title" aria-label={item.name}>
+                          <ProductPosterTitle
+                            id={item.id}
+                            title={item.posterTitle ?? item.name}
+                            subtitle={item.posterSubtitle}
+                          />
+                        </h3>
                         <Image
                           src={item.imageUrl}
                           alt={item.name.replace('*', '')}
@@ -80,7 +88,9 @@ export default function NarruaDigitalMenuPage() {
 
                     <div className="product-details">
                       <div className="product-header">
-                        <h3 className="product-title">{item.name}</h3>
+                        {!item.imageUrl && (
+                          <h3 className="product-title">{item.name}</h3>
+                        )}
                         <span className="product-price">{item.price}</span>
                       </div>
                       <p className="product-description">{item.description}</p>

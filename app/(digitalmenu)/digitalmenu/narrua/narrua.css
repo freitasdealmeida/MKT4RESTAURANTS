@@ -241,22 +241,50 @@ body {
   border-color: rgba(250, 204, 21, 0.4);
 }
 
-/* Foto do Produto (recorte com fundo transparente) */
+/* Foto do Produto: cartaz vertical 4:5, fundo amarelo em degradê */
 .product-media {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 4 / 5;
   background:
-    radial-gradient(circle at 50% 58%, rgba(250, 204, 21, 0.16) 0%, rgba(250, 204, 21, 0) 62%),
-    var(--narrua-surface-elevated);
-  border-bottom: 1px solid var(--narrua-border);
+    radial-gradient(ellipse 80% 70% at 50% 62%, #fbd85c 0%, #f4bd00 75%),
+    #f4bd00;
   overflow: hidden;
+}
+
+/* Título em arco sobre a foto */
+.product-poster-title {
+  position: absolute;
+  top: 3%;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  line-height: 0;
+}
+
+.product-poster-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.28));
+}
+
+.product-poster-art-title,
+.product-poster-art-subtitle {
+  font-family: var(--font-poster), var(--font-display), sans-serif;
+  font-weight: 800;
+  fill: #111111;
+}
+
+.product-poster-art-title {
+  letter-spacing: -0.01em;
 }
 
 .product-image {
   object-fit: contain;
-  padding: 6% 8%;
-  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.55));
+  padding: 38% 6% 3%;
+  filter: drop-shadow(0 16px 18px rgba(0, 0, 0, 0.3));
 }
 
 /* Detalhes do Produto */
@@ -285,6 +313,7 @@ body {
 
 .product-price {
   flex-shrink: 0;
+  margin-left: auto;
   display: inline-flex;
   align-items: center;
   padding: 4px 10px;
