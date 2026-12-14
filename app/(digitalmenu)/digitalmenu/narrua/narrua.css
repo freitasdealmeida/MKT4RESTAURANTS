@@ -73,36 +73,14 @@ body {
   gap: 8px;
 }
 
-.street-menu-event-tag {
-  display: inline-flex;
-  align-items: center;
-  align-self: flex-start;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: 9999px;
-  background-color: var(--narrua-accent-glow);
-  border: 1px solid var(--narrua-accent-border);
-  color: var(--narrua-accent);
-  font-family: var(--font-display), var(--font-sans), sans-serif;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
 .street-menu-brand {
-  font-family: var(--font-display), var(--font-sans), sans-serif;
-  font-size: clamp(2.1rem, 9vw, 3.25rem);
-  font-weight: 700;
-  line-height: 0.95;
-  letter-spacing: -0.03em;
-  text-transform: uppercase;
-  color: var(--narrua-text);
-  overflow-wrap: break-word;
+  line-height: 0;
 }
 
-.street-menu-brand-accent {
-  color: var(--narrua-accent);
+.street-menu-logo {
+  display: block;
+  width: 220px;
+  height: auto;
 }
 
 .street-menu-subtitle {
@@ -263,59 +241,22 @@ body {
   border-color: rgba(250, 204, 21, 0.4);
 }
 
-/* Foto Vertical 4:5 */
+/* Foto do Produto (recorte com fundo transparente) */
 .product-media {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 5;
-  background-color: var(--narrua-surface-elevated);
+  aspect-ratio: 4 / 3;
+  background:
+    radial-gradient(circle at 50% 58%, rgba(250, 204, 21, 0.16) 0%, rgba(250, 204, 21, 0) 62%),
+    var(--narrua-surface-elevated);
+  border-bottom: 1px solid var(--narrua-border);
   overflow: hidden;
 }
 
 .product-image {
-  object-fit: cover;
-}
-
-.product-media-placeholder {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 20px;
-  background:
-    linear-gradient(135deg, rgba(250, 204, 21, 0.05) 0%, rgba(24, 24, 27, 0.9) 55%, rgba(14, 14, 16, 1) 100%);
-  border-bottom: 1px solid var(--narrua-border);
-  color: var(--narrua-text-muted);
-  text-align: center;
-}
-
-.product-media-placeholder-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  border: 1px dashed var(--narrua-accent-border);
-  background-color: var(--narrua-accent-glow);
-  color: var(--narrua-accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.product-media-placeholder-label {
-  font-family: var(--font-display), var(--font-sans), sans-serif;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--narrua-text-secondary);
-}
-
-.product-media-placeholder-ratio {
-  font-size: 0.72rem;
-  color: var(--narrua-text-muted);
+  object-fit: contain;
+  padding: 6% 8%;
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.55));
 }
 
 /* Detalhes do Produto */
@@ -384,6 +325,10 @@ body {
    Adaptação Tablet e Desktop
    ========================================================================== */
 @media (min-width: 640px) {
+  .street-menu-logo {
+    width: 260px;
+  }
+
   .street-menu-container,
   .category-tabs-list {
     padding-inline: 24px;

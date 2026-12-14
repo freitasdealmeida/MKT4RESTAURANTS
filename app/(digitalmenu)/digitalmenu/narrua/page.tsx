@@ -5,9 +5,9 @@ import CategoryTabs from './category-tabs';
 import { NARRUA_MENU_CATEGORIES } from './menu-data';
 
 export const metadata: Metadata = {
-  title: 'NARRUA | Menu Digital Street Food',
+  title: 'NARRUA | Menu Digital Food Truck',
   description:
-    'Menu digital do Narrua Street Food. Consulte sandes, petiscos, doces e bebidas diretamente no seu telemóvel.',
+    'Menu digital do Food Truck NARRUA (Est. 2016). Consulte sandes, batatas, taças e bebidas diretamente no seu telemóvel.',
 };
 
 export default function NarruaDigitalMenuPage() {
@@ -20,9 +20,17 @@ export default function NarruaDigitalMenuPage() {
     <div className="street-menu-page">
       <header className="street-menu-header">
         <div className="street-menu-container street-menu-header-inner">
-          <span className="street-menu-event-tag">Street Food • Menu de Evento</span>
           <h1 className="street-menu-brand">
-            NAR<span className="street-menu-brand-accent">RUA</span>
+            <Image
+              src="/images/narrua/narrua-logo.webp"
+              alt="NARRUA Food Truck, Est. 2016"
+              width={560}
+              height={281}
+              loading="eager"
+              fetchPriority="high"
+              sizes="(max-width: 639px) 220px, 260px"
+              className="street-menu-logo"
+            />
           </h1>
           <p className="street-menu-subtitle">
             Comida de rua feita na hora. Escolha no telemóvel e faça o seu pedido no balcão.
@@ -54,45 +62,21 @@ export default function NarruaDigitalMenuPage() {
 
               <div className="menu-products-list">
                 {category.items.map((item) => (
-                  <article key={item.id} className="product-card">
-                    <div className="product-media">
-                      {item.imageUrl ? (
+                  <article
+                    key={item.id}
+                    className={`product-card${item.imageUrl ? '' : ' is-text-only'}`}
+                  >
+                    {item.imageUrl && (
+                      <div className="product-media">
                         <Image
                           src={item.imageUrl}
-                          alt={item.name}
+                          alt={item.name.replace('*', '')}
                           fill
-                          sizes="(max-width: 639px) 100vw, 400px"
+                          sizes="(max-width: 639px) 92vw, 400px"
                           className="product-image"
                         />
-                      ) : (
-                        <div className="product-media-placeholder">
-                          <div
-                            className="product-media-placeholder-icon"
-                            aria-hidden="true"
-                          >
-                            <svg
-                              width="22"
-                              height="22"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="1.8"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            >
-                              <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
-                              <circle cx="12" cy="13" r="3" />
-                            </svg>
-                          </div>
-                          <span className="product-media-placeholder-label">
-                            Foto do Produto
-                          </span>
-                          <span className="product-media-placeholder-ratio">
-                            Formato vertical 4:5
-                          </span>
-                        </div>
-                      )}
-                    </div>
+                      </div>
+                    )}
 
                     <div className="product-details">
                       <div className="product-header">
@@ -111,9 +95,9 @@ export default function NarruaDigitalMenuPage() {
 
       <footer className="street-menu-footer">
         <div className="street-menu-container">
-          <p>NARRUA Street Food • Todos os preços incluem IVA à taxa legal em vigor.</p>
+          <p>NARRUA Food Truck • Todos os produtos incluem IVA à taxa legal em vigor.</p>
           <p className="street-menu-footer-note">
-            Em caso de alergias ou intolerâncias alimentares, informe a nossa equipa antes de pedir.
+            Todos os produtos contêm ou podem conter glúten e lactose. Todas as imagens são apenas ilustrativas.
           </p>
         </div>
       </footer>
