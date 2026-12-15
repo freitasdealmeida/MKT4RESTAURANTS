@@ -7,7 +7,8 @@ import { hasAdminSession, isAdminPasswordConfigured } from './admin-session';
 import LoginForm from './login-form';
 import RefreshButton from './refresh-button';
 import { formatDay, summarizeVisits, type CountRow } from './visit-summary';
-import { isVisitStoreConfigured, readHourlyVisits } from '../visit-stats';
+import { isVisitStoreConfigured, readCounters, STATS_KEYS } from '../visit-stats';
+import { summarizeEngagement, type EngagementSummary } from './engagement-summary';
 
 export const metadata: Metadata = {
   title: 'NARRUA | Visitas do menu',
@@ -55,9 +56,9 @@ async function AdminContent() {
 async function VisitDashboard({ canLogout }: { canLogout: boolean }) {
   await connection();
 
-  let hourly: Record<string, number>;
+  let counters: Awaited<ReturnType<typeof readAllCounters>>;
   try {
-    hourly = await readHourlyVisits();
+    counters = await readAllCounters();
   } catch (error) {
     console.error('[narrua] Falha ao ler visitas:', error);
     return (
@@ -67,7 +68,15 @@ async function VisitDashboard({ canLogout }: { canLogout: boolean }) {
     );
   }
 
-  const summary = summarizeVisits(hourly);
+  const summary = summarizeVisits(counters[STATS_KEYS.visitsHourly]);
+  const engagement = summarizeEngagement({
+    productsSeen: counters[STATS_KEYS.productsSeen],
+    productsDeepest: counters[STATS_KEYS.productsDeepest],
+    productTaps: counters[STATS_KEYS.productTaps],
+    productTappers: counters[STATS_KEYS.productTappers],
+    categoryTabTaps: counters[STATS_KEYS.categoryTabTaps],
+    categoryArrivals: counters[STATS_KEYS.categoryArrivals],
+  });
 
   return (
     <>
@@ -115,6 +124,8 @@ async function VisitDashboard({ canLogout }: { canLogout: boolean }) {
         </>
       )}
 
+      <MenuEngagement engagement={engagement} />
+
       <footer className="visit-admin-actions">
         <RefreshButton />
         {canLogout && (
@@ -126,6 +137,104 @@ async function VisitDashboard({ canLogout }: { canLogout: boolean }) {
         )}
       </footer>
     </>
+  );
+}
+
+function readAllCounters() {
+  return readCounters([
+    STATS_KEYS.visitsHourly,
+    STATS_KEYS.productsSeen,
+    STATS_KEYS.productsDeepest,
+    STATS_KEYS.productTaps,
+    STATS_KEYS.productTappers,
+    STATS_KEYS.categoryTabTaps,
+    STATS_KEYS.categoryArrivals,
+  ]);
+}
+
+function MenuEngagement({ engagement }: { engagement: EngagementSummary }) {
+  const totalArrivals = engagement.totalTabArrivals + engagement.totalScrollArrivals;
+  const tabShare = totalArrivals > 0 ? Math.round((engagement.totalTabArrivals / totalArrivals) * 100) : 0;
+
+  return (
+    <section className="menu-engagement" aria-labelledby="menu-engagement-title">
+      <header className="menu-engagement-header">
+        <h2 id="menu-engagement-title" className="visit-admin-section-title">
+          Como usam o menu
+        </h2>
+        <p className="visit-admin-note">
+          Um produto conta como visto quando fica no ecrã pelo menos meio segundo. Cada pessoa conta
+          uma vez por produto.
+        </p>
+      </header>
+
+      {!engagement.hasData ? (
+        <p className="visit-admin-note">Ainda não há dados de navegação.</p>
+      ) : (
+        <>
+          {totalArrivals > 0 && (
+            <section className="visit-highlights" aria-label="Abas ou scroll">
+              <p className="visit-highlight">
+                <span className="visit-highlight-label">Chegam às categorias pela aba</span>
+                <strong>{tabShare}%</strong>
+              </p>
+              <p className="visit-highlight">
+                <span className="visit-highlight-label">Chegam às categorias a fazer scroll</span>
+                <strong>{100 - tabShare}%</strong>
+              </p>
+            </section>
+          )}
+
+          <CategoryNavigationTable rows={engagement.categories} />
+          <VisitBreakdown title="Pessoas que viram cada produto" rows={engagement.productsSeen} />
+          <VisitBreakdown
+            title="Até onde chegam (último produto que viram)"
+            rows={engagement.productsDeepest}
+          />
+          <section className="visit-breakdown">
+            <VisitBreakdown
+              title="Pessoas que tocaram em cada produto"
+              rows={engagement.productTappers}
+            />
+            <p className="visit-admin-note">
+              Toques no cartão ou na foto, que hoje não abrem nada. Cada pessoa conta uma vez por
+              produto. Ao todo: {numberFormat.format(engagement.totalProductTaps)} toques.
+            </p>
+          </section>
+        </>
+      )}
+    </section>
+  );
+}
+
+function CategoryNavigationTable({ rows }: { rows: EngagementSummary['categories'] }) {
+  return (
+    <section className="visit-breakdown">
+      <h2 className="visit-breakdown-title">Abas ou scroll, por categoria</h2>
+      <table className="category-navigation-table">
+        <thead>
+          <tr>
+            <th scope="col">Categoria</th>
+            <th scope="col">Toques na aba</th>
+            <th scope="col">Chegou pela aba</th>
+            <th scope="col">Chegou por scroll</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row.label}>
+              <th scope="row">{row.label}</th>
+              <td>{numberFormat.format(row.tabTaps)}</td>
+              <td>{numberFormat.format(row.tabArrivals)}</td>
+              <td>{numberFormat.format(row.scrollArrivals)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="visit-admin-note">
+        A primeira categoria já aparece ao abrir o menu, por isso só se chega lá pela aba.
+      </p>
+    </section>
   );
 }
 

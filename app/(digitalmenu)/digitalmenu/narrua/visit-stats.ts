@@ -1,29 +1,55 @@
-// Contagem de visitas do menu NARRUA.
-// Guarda só um número por hora (hora de Lisboa): nada sobre a pessoa, sem cookies.
+// Estatísticas do menu NARRUA: visitas, produtos vistos e forma de navegar.
+// Guarda só contadores agregados: nada sobre a pessoa, sem cookies.
 // Armazenamento: Upstash Redis (REST), ligado pelo Vercel Marketplace.
 // Sem base de dados configurada, em desenvolvimento usa memória do servidor.
 
-const VISITS_KEY = 'narrua:visits:hourly';
 export const VISITS_TIME_ZONE = 'Europe/Lisbon';
+
+export const STATS_KEYS = {
+  /** Visitas por hora de Lisboa: campo "2026-12-15T13". */
+  visitsHourly: 'narrua:visits:hourly',
+  /** Pessoas que viram cada produto no ecrã: campo = id do produto. */
+  productsSeen: 'narrua:products:seen',
+  /** Último produto (o mais abaixo no menu) que cada pessoa viu: campo = id do produto. */
+  productsDeepest: 'narrua:products:deepest',
+  /** Toques em cada produto (total de toques): campo = id do produto. */
+  productTaps: 'narrua:products:taps',
+  /** Pessoas que tocaram em cada produto (uma vez por visita): campo = id do produto. */
+  productTappers: 'narrua:products:tappers',
+  /** Toques em cada aba de categoria: campo = id da categoria. */
+  categoryTabTaps: 'narrua:categories:tab-taps',
+  /** Como chegaram a cada categoria: campo "id-da-categoria|tab" ou "id-da-categoria|scroll". */
+  categoryArrivals: 'narrua:categories:arrivals',
+} as const;
+
+export type StatsKey = (typeof STATS_KEYS)[keyof typeof STATS_KEYS];
+export type HashIncrement = [key: StatsKey, field: string, amount: number];
+export type CountHash = Record<string, number>;
 
 type RedisCommand = (string | number)[];
 
 const redisUrl = process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL;
 const redisToken = process.env.KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TOKEN;
 
-const devMemoryStore: Map<string, number> = ((
-  globalThis as { narruaDevVisits?: Map<string, number> }
-).narruaDevVisits ??= new Map());
+const devMemoryStore: Map<string, Map<string, number>> = ((
+  globalThis as { narruaDevStats?: Map<string, Map<string, number>> }
+).narruaDevStats ??= new Map());
 
 export function isVisitStoreConfigured(): boolean {
   return Boolean(redisUrl && redisToken);
 }
 
-async function runRedisCommand<T>(command: RedisCommand): Promise<T> {
-  const response = await fetch(redisUrl as string, {
+function assertStoreAvailable(): void {
+  if (!isVisitStoreConfigured() && process.env.NODE_ENV === 'production') {
+    throw new Error('Base de dados de estatísticas não configurada.');
+  }
+}
+
+async function runRedisPipeline<T>(commands: RedisCommand[]): Promise<T[]> {
+  const response = await fetch(`${redisUrl}/pipeline`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${redisToken}` },
-    body: JSON.stringify(command),
+    body: JSON.stringify(commands),
     cache: 'no-store',
   });
 
@@ -31,11 +57,53 @@ async function runRedisCommand<T>(command: RedisCommand): Promise<T> {
     throw new Error(`Redis respondeu ${response.status}`);
   }
 
-  const payload = (await response.json()) as { result?: T; error?: string };
-  if (payload.error) {
-    throw new Error(payload.error);
+  const payload = (await response.json()) as { result?: T; error?: string }[];
+  return payload.map((entry) => {
+    if (entry.error) throw new Error(entry.error);
+    return entry.result as T;
+  });
+}
+
+/** Soma vários contadores de uma só vez (um pedido à base de dados). */
+export async function incrementCounters(increments: HashIncrement[]): Promise<void> {
+  if (increments.length === 0) return;
+  assertStoreAvailable();
+
+  if (!isVisitStoreConfigured()) {
+    for (const [key, field, amount] of increments) {
+      const hash = devMemoryStore.get(key) ?? new Map<string, number>();
+      hash.set(field, (hash.get(field) ?? 0) + amount);
+      devMemoryStore.set(key, hash);
+    }
+    return;
   }
-  return payload.result as T;
+
+  await runRedisPipeline<number>(
+    increments.map(([key, field, amount]) => ['HINCRBY', key, field, amount]),
+  );
+}
+
+/** Lê vários contadores de uma só vez. */
+export async function readCounters<K extends StatsKey>(keys: K[]): Promise<Record<K, CountHash>> {
+  const result = {} as Record<K, CountHash>;
+
+  if (!isVisitStoreConfigured()) {
+    for (const key of keys) {
+      result[key] = Object.fromEntries(devMemoryStore.get(key) ?? []);
+    }
+    return result;
+  }
+
+  const replies = await runRedisPipeline<string[]>(keys.map((key) => ['HGETALL', key]));
+  keys.forEach((key, index) => {
+    const flat = replies[index] ?? [];
+    const hash: CountHash = {};
+    for (let position = 0; position < flat.length; position += 2) {
+      hash[flat[position]] = Number(flat[position + 1]) || 0;
+    }
+    result[key] = hash;
+  });
+  return result;
 }
 
 /** Chave da hora atual em Lisboa, no formato "2026-12-15T13". */
@@ -56,29 +124,5 @@ export function currentLisbonHourKey(now: Date = new Date()): string {
 }
 
 export async function recordVisit(): Promise<void> {
-  const hourKey = currentLisbonHourKey();
-
-  if (!isVisitStoreConfigured()) {
-    if (process.env.NODE_ENV === 'production') {
-      throw new Error('Base de dados de visitas não configurada.');
-    }
-    devMemoryStore.set(hourKey, (devMemoryStore.get(hourKey) ?? 0) + 1);
-    return;
-  }
-
-  await runRedisCommand<number>(['HINCRBY', VISITS_KEY, hourKey, 1]);
-}
-
-/** Todas as contagens por hora: { "2026-12-15T13": 42, ... } */
-export async function readHourlyVisits(): Promise<Record<string, number>> {
-  if (!isVisitStoreConfigured()) {
-    return Object.fromEntries(devMemoryStore);
-  }
-
-  const flat = await runRedisCommand<string[]>(['HGETALL', VISITS_KEY]);
-  const hourly: Record<string, number> = {};
-  for (let index = 0; index < flat.length; index += 2) {
-    hourly[flat[index]] = Number(flat[index + 1]) || 0;
-  }
-  return hourly;
+  await incrementCounters([[STATS_KEYS.visitsHourly, currentLisbonHourKey(), 1]]);
 }

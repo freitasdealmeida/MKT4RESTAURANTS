@@ -259,3 +259,51 @@
 .admin-secondary-action:disabled {
   opacity: 0.6;
 }
+
+/* Como usam o menu ------------------------------------------------------ */
+.menu-engagement {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 16px;
+  border-top: 2px solid var(--admin-accent);
+}
+
+.menu-engagement-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.visit-admin-section-title {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+
+.category-navigation-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.category-navigation-table th,
+.category-navigation-table td {
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--admin-border);
+  text-align: right;
+}
+
+.category-navigation-table th:first-child {
+  text-align: left;
+}
+
+.category-navigation-table thead th {
+  color: var(--admin-text-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  vertical-align: bottom;
+}
