@@ -34,8 +34,17 @@ export default function NarruaDigitalMenuPage() {
             />
           </h1>
           <p className="street-menu-subtitle">
-            Comida de rua feita na hora. Escolha no telemóvel e faça o seu pedido no balcão.
+            <span className="street-menu-slogan">Comida de rua feita na hora.</span>
+            <span className="street-menu-order-hint">
+              Escolha no telemóvel e faça o seu pedido ao balcão.
+            </span>
           </p>
+        </div>
+        <div className="street-menu-event">
+          <div className="street-menu-container street-menu-event-inner">
+            <h2 className="street-menu-event-title">Menu Perlim</h2>
+            <p className="street-menu-event-dates">28 Nov - 30 Dez</p>
+          </div>
         </div>
       </header>
 

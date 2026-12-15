@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Jost, Space_Grotesk } from 'next/font/google';
+import { Inter, Jost, Playfair_Display, Space_Grotesk } from 'next/font/google';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -19,6 +19,13 @@ const jost = Jost({
   variable: '--font-poster',
 });
 
+const playfair = Playfair_Display({
+  subsets: ['latin'],
+  weight: ['700'],
+  style: ['normal', 'italic'],
+  variable: '--font-festive',
+});
+
 export const metadata: Metadata = {
   title: 'Menu Digital',
   description: 'Cardápio digital otimizado para dispositivos móveis.',
@@ -36,7 +43,7 @@ export default function DigitalMenuLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="pt-PT" className={`${inter.variable} ${spaceGrotesk.variable} ${jost.variable}`}>
+    <html lang="pt-PT" className={`${inter.variable} ${spaceGrotesk.variable} ${jost.variable} ${playfair.variable}`}>
       <body>{children}</body>
     </html>
   );

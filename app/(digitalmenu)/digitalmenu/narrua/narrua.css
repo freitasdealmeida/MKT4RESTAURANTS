@@ -63,7 +63,7 @@ body {
    ========================================================================== */
 .street-menu-header {
   border-top: 3px solid var(--narrua-accent);
-  padding: 24px 0 20px;
+  padding: 24px 0 0;
   background: linear-gradient(180deg, rgba(24, 24, 27, 0.7) 0%, rgba(14, 14, 16, 0) 100%);
 }
 
@@ -71,6 +71,8 @@ body {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  align-items: center;
+  text-align: center;
 }
 
 .street-menu-brand {
@@ -81,12 +83,62 @@ body {
   display: block;
   width: 220px;
   height: auto;
+  margin-inline: auto;
 }
 
 .street-menu-subtitle {
   font-size: 0.95rem;
   color: var(--narrua-text-secondary);
   max-width: 48ch;
+  margin-inline: auto;
+}
+
+.street-menu-slogan {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  font-size: clamp(1.3rem, 5.6vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--narrua-text);
+}
+
+.street-menu-order-hint {
+  display: block;
+}
+
+.street-menu-event {
+  margin-top: 24px;
+  width: 100%;
+  padding: 16px 0 18px;
+  background-color: #002255;
+  background-image: linear-gradient(180deg, #001a44 0%, #002255 50%, #002a66 100%);
+}
+
+.street-menu-event-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.street-menu-event-title {
+  font-family: var(--font-festive), Georgia, serif;
+  font-size: clamp(2.6rem, 12vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.street-menu-event-dates {
+  font-family: var(--font-festive), Georgia, serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  color: rgba(255, 255, 255, 0.82);
+  white-space: nowrap;
 }
 
 /* ==========================================================================
@@ -131,7 +183,7 @@ body {
   justify-content: center;
   min-height: 40px;
   padding: 8px 16px;
-  border-radius: 9999px;
+  border-radius: 0;
   border: 1px solid var(--narrua-border);
   background-color: var(--narrua-surface);
   color: var(--narrua-text-secondary);
@@ -232,7 +284,7 @@ body {
   flex-direction: column;
   background-color: var(--narrua-surface);
   border: 1px solid var(--narrua-border);
-  border-radius: 16px;
+  border-radius: 0;
   overflow: hidden;
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
@@ -364,7 +416,7 @@ body {
   }
 
   .street-menu-header {
-    padding: 32px 0 24px;
+    padding: 32px 0 0;
   }
 
   .menu-catalog {

@@ -34,7 +34,7 @@ export default function ProductPosterTitle({ id, title, subtitle }: ProductPoste
       focusable="false"
     >
       <path id={`arc-title-${id}`} d="M 40 250 Q 500 80 960 250" fill="none" />
-      <path id={`arc-subtitle-${id}`} d="M 110 385 Q 520 255 930 385" fill="none" />
+      <path id={`arc-subtitle-${id}`} d="M 110 340 Q 520 210 930 340" fill="none" />
       <text className="product-poster-art-title" fontSize={titleSize}>
         <textPath href={`#arc-title-${id}`} startOffset="50%" textAnchor="middle">
           {title}
