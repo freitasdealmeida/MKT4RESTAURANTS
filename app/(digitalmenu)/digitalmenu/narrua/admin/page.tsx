@@ -198,7 +198,8 @@ function MenuEngagement({ engagement }: { engagement: EngagementSummary }) {
             />
             <p className="visit-admin-note">
               Toques no cartão ou na foto, que hoje não abrem nada. Cada pessoa conta uma vez por
-              produto. Ao todo: {numberFormat.format(engagement.totalProductTaps)} toques.
+              produto. Ao todo: {numberFormat.format(engagement.totalProductTaps)}{' '}
+              {engagement.totalProductTaps === 1 ? 'toque' : 'toques'}.
             </p>
           </section>
         </>
