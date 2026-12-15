@@ -9,6 +9,17 @@ export const metadata: Metadata = {
   title: 'NARRUA | Menu Digital Food Truck',
   description:
     'Menu digital do Food Truck NARRUA (Est. 2016). Consulte sandes, batatas, taças e bebidas diretamente no seu telemóvel.',
+  metadataBase: new URL('https://www.mkt4restaurants.com'),
+  alternates: { canonical: '/digitalmenu/narrua' },
+  openGraph: {
+    title: 'NARRUA | Menu Perlim',
+    description: 'Comida de rua feita na hora. Veja o menu do Food Truck NARRUA no telemóvel.',
+    url: '/digitalmenu/narrua',
+    siteName: 'NARRUA Food Truck',
+    locale: 'pt_PT',
+    type: 'website',
+  },
+  twitter: { card: 'summary_large_image' },
 };
 
 export default function NarruaDigitalMenuPage() {
