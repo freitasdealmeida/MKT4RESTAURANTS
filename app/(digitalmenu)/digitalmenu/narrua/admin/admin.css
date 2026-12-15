@@ -1,0 +1,261 @@
+/* ==========================================================================
+   NARRUA — Painel de visitas (área reservada)
+   ========================================================================== */
+
+.visit-admin-page {
+  --admin-bg: #0e0e10;
+  --admin-surface: #18181b;
+  --admin-border: #2a2a30;
+  --admin-text: #fafafa;
+  --admin-text-secondary: #b4b4bc;
+  --admin-accent: #facc15;
+  --admin-accent-ink: #0e0e10;
+  --admin-danger: #f87171;
+
+  min-height: 100dvh;
+  background: var(--admin-bg);
+  color: var(--admin-text);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+}
+
+.visit-admin-page * {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+.visit-admin-container {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 16px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.visit-admin-kicker {
+  color: var(--admin-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.visit-admin-title {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  font-size: clamp(2rem, 8vw, 2.75rem);
+  line-height: 1.05;
+}
+
+.visit-admin-note {
+  color: var(--admin-text-secondary);
+  font-size: 0.95rem;
+}
+
+.visit-admin-note.is-warning {
+  border-left: 3px solid var(--admin-accent);
+  padding-left: 12px;
+}
+
+/* Login ----------------------------------------------------------------- */
+.admin-login {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.admin-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 360px;
+}
+
+.admin-login-label {
+  font-weight: 600;
+}
+
+.admin-login-input {
+  font: inherit;
+  font-size: 1rem;
+  padding: 12px 14px;
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  color: var(--admin-text);
+}
+
+.admin-login-input:focus {
+  outline: 2px solid var(--admin-accent);
+  outline-offset: 1px;
+}
+
+.admin-login-error {
+  color: var(--admin-danger);
+  font-size: 0.9rem;
+}
+
+.admin-login-submit {
+  font: inherit;
+  font-weight: 700;
+  padding: 12px 16px;
+  background: var(--admin-accent);
+  color: var(--admin-accent-ink);
+  border: 0;
+  cursor: pointer;
+}
+
+.admin-login-submit:disabled {
+  opacity: 0.6;
+}
+
+/* Totais ---------------------------------------------------------------- */
+.visit-totals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (min-width: 640px) {
+  .visit-totals {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.visit-total {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+}
+
+.visit-total.is-highlight {
+  background: var(--admin-accent);
+  border-color: var(--admin-accent);
+  color: var(--admin-accent-ink);
+}
+
+.visit-total-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.8;
+}
+
+.visit-total-value {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Destaques ------------------------------------------------------------- */
+.visit-highlights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.visit-highlight {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 16px;
+  border: 1px solid var(--admin-accent);
+}
+
+.visit-highlight-label {
+  color: var(--admin-text-secondary);
+  font-size: 0.8rem;
+}
+
+.visit-highlight strong {
+  font-size: 1.25rem;
+  color: var(--admin-accent);
+}
+
+/* Listas com barras ----------------------------------------------------- */
+.visit-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.visit-breakdown-title {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  font-size: 1.15rem;
+  border-bottom: 1px solid var(--admin-border);
+  padding-bottom: 8px;
+}
+
+.visit-breakdown-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.visit-breakdown-row {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 40%) 1fr 3rem;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+
+.visit-breakdown-label {
+  color: var(--admin-text-secondary);
+}
+
+.visit-breakdown-meter {
+  height: 10px;
+  background: var(--admin-surface);
+}
+
+.visit-breakdown-fill {
+  display: block;
+  height: 100%;
+  background: var(--admin-text-secondary);
+}
+
+.visit-breakdown-row.is-peak .visit-breakdown-label,
+.visit-breakdown-row.is-peak .visit-breakdown-count {
+  color: var(--admin-accent);
+  font-weight: 700;
+}
+
+.visit-breakdown-row.is-peak .visit-breakdown-fill {
+  background: var(--admin-accent);
+}
+
+.visit-breakdown-count {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ações ----------------------------------------------------------------- */
+.visit-admin-actions {
+  display: flex;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--admin-border);
+}
+
+.admin-secondary-action {
+  font: inherit;
+  font-weight: 600;
+  padding: 10px 16px;
+  background: transparent;
+  color: var(--admin-text);
+  border: 1px solid var(--admin-border);
+  cursor: pointer;
+}
+
+.admin-secondary-action:disabled {
+  opacity: 0.6;
+}
