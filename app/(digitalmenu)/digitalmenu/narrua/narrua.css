@@ -286,11 +286,6 @@ body {
   border: 1px solid var(--narrua-border);
   border-radius: 0;
   overflow: hidden;
-  transition: border-color 0.2s ease, transform 0.2s ease;
-}
-
-.product-card:hover {
-  border-color: rgba(250, 204, 21, 0.4);
 }
 
 /* Foto do Produto: cartaz vertical 4:5, fundo amarelo em degradê */
